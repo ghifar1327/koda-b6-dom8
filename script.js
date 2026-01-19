@@ -42,12 +42,6 @@ btn.addEventListener("click", (e) => {
 
   const suhuValue = Number(input.value);
 
-  if (isNaN(suhuValue) || input.value === "") {
-    alert("Input tidak sesuai");
-    input.value = "";
-    return;
-  }
-
   const newData = {
     celcius: suhuValue,
     fahrenheit: fahrenheit(suhuValue),
@@ -60,6 +54,7 @@ btn.addEventListener("click", (e) => {
   saveData(data);
   renderTable();
   input.value = "";
+
 });
 
 btnReset.addEventListener("click", () => {
