@@ -1,16 +1,17 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-    <script src="script.js" defer></script>
-</head>
-<body>
+    <!-- <script src="script.js" defer></script> -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  </head>
+  <body>
     <h1>Konversi suhu</h1>
     <form action="">
       <input type="number" id="input" maxlength="3" />
-      <button><b>Konversi</b></button>
+      <button id="submit"><b>Konversi</b></button>
     </form>
     <table>
       <thead>
@@ -26,5 +27,77 @@
     <div>
       <button type="submit" id="reset">reset</button>
     </div>
-</body>
+    <script>
+      // $(document).ready(() => {
+      //   $("submit").on("click",()=>{
+      //     num = $("input").val()
+      //     console.log(num)
+      //   });
+      // });
+      function fahrenheit(temp) {
+        return (temp * 9) / 5 + 32;
+      }
+
+      function reamur(temp) {
+        return ((temp * 4) / 5).toFixed(2);
+      }
+
+      function kelvin(temp) {
+        return (temp + 273.15).toFixed(2);
+      }
+      // =========================================================================
+      function getData() {
+        return JSON.parse(localStorage.getItem("dataSuhu")) || [];
+      }
+      function saveData(data) {
+        localStorage.setItem("dataSuhu", JSON.stringify(data));
+      }
+      // ========================================================================
+
+      function renderTable() {
+        const data = getData();
+        const tbody = $("tbody");
+        tbody.empty();
+        // const tr = $("tr");
+
+        data.forEach((temp) => {
+          const tr = `
+          <tr>
+            <td>${temp.celcius}</td>
+            <td>${temp.fahrenheit}</td>
+            <td>${temp.reamur}</td>
+            <td>${temp.kelvin}</td>
+          </tr>
+          `;
+          tbody.append(tr);
+        });
+      }
+      $(document).ready(function () {
+        $("#submit").on("click", function (e) {
+          e.preventDefault(); // cegah form refresh
+          const num = Number($("#input").val());
+          console.log(num);
+
+          const newData = {
+            celcius: num,
+            fahrenheit: fahrenheit(num),
+            reamur: reamur(num),
+            kelvin: kelvin(num),
+          };
+
+          const data = getData();
+          data.push(newData);
+          saveData(data);
+          renderTable();
+          $("#input").val("");
+        });
+      });
+
+      $("#reset").on("click", function () {
+        localStorage.removeItem("dataSuhu");
+        renderTable();
+      });
+      renderTable();
+    </script>
+  </body>
 </html>
